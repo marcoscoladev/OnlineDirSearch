@@ -18,6 +18,7 @@
 
 
 from BaseReport import *
-from ListReport import *
+from SimpleReport import *
+from PlainTextReport import *
 from JSONReport import *
 pass
