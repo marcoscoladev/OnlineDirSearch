@@ -19,6 +19,8 @@
 from lib.reports import *
 from lib.utils.file_utils import FileUtils
 
+import time
+
 
 class PlainTextReport(TailableFileBaseReport):
 
@@ -37,10 +39,10 @@ class PlainTextReport(TailableFileBaseReport):
         except(KeyError, ValueError):
             pass
 
-        self.storeData((path, status, contentLength, location, ))
+        self.storeData((path, status, contentLength, location))
 
     def generate(self):
-        result = ""
+        result = "Time: {0}\n\n".format(time.ctime())
 
         for path, status, contentLength, location in self.getPathIterator():
             result += "{0}  ".format(status)
