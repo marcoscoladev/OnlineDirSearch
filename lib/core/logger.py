@@ -18,10 +18,12 @@
 
 import time
 
+from lib.core.decorators import locked
 from lib.core.settings import NEW_LINE
 from lib.utils.file import FileUtils
 
 
+@locked
 def log(file, type, msg):
     line = time.strftime("[%y-%m-%d %H:%M:%S]")
     line += "[{}] ".format(type.upper())
