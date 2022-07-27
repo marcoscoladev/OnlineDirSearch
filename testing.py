@@ -25,6 +25,7 @@ from tests.parse.test_headers import TestHeadersParser  # noqa: F401
 from tests.parse.test_url import TestURLParsers  # noqa: F401
 from tests.reports.test_reports import TestReports  # noqa: F401
 from tests.utils.test_common import TestCommonUtils  # noqa: F401
+from tests.utils.test_crawl import TestCrawl  # noqa: F401
 from tests.utils.test_diff import TestDiff  # noqa: F401
 from tests.utils.test_mimetype import TestMimeTypeUtils  # noqa: F401
 from tests.utils.test_random import TestRandom  # noqa: F401
