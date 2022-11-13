@@ -17,54 +17,26 @@
 #  Author: Mauro Soria
 
 import sqlite3
-import time
 
-from lib.core.decorators import locked
-from lib.reports.base import FileBaseReport
+from lib.reports.base import SQLBaseReport
 
 
-class SQLiteReport(FileBaseReport):
-    def generate(self, entries):
-        commands = []
-        created_tables = []
+class SQLiteReport(SQLBaseReport):
+    def connect(self, output_file):
+        self.conn = sqlite3.connect(output_file, check_same_thread=False)
+        self.cursor = self.conn.cursor()
 
-        for entry in entries:
-            host = entry.url.split("/")[2]
-            if host not in created_tables:
-                commands.append([f"DROP TABLE IF EXISTS `{host}`"])
-                commands.append(
-                    [
-                        f"""CREATE TABLE `{host}`
-                        ([time] TEXT, [url] TEXT, [status_code] INTEGER, [content_length] INTEGER, [content_type] TEXT, [redirect] TEXT)"""
-                    ]
-                )
-                created_tables.append(host)
+    def create_table_query(self, table):
+        return (f'''CREATE TABLE "{table}" (
+            time DATETIME DEFAULT CURRENT_TIMESTAMP,
+            url TEXT,
+            status_code INTEGER,
+            content_length INTEGER,
+            content_type TEXT,
+            redirect TEXT
+        );''',)
 
-            commands.append(
-                [
-                    f"""INSERT INTO `{host}` (time, url, status_code, content_length, content_type, redirect)
+    def insert_table_query(self, table, values):
+        return (f'''INSERT INTO "{table}" (url, status_code, content_length, content_type, redirect)
                     VALUES
-                    (?, ?, ?, ?, ?, ?)""",
-                    (
-                        time.ctime(),
-                        entry.url,
-                        entry.status,
-                        entry.length,
-                        entry.type,
-                        entry.redirect,
-                    ),
-                ]
-            )
-
-        return commands
-
-    def open(self):
-        self.file = sqlite3.connect(self.output, check_same_thread=False)
-        self.cursor = self.file.cursor()
-
-    @locked
-    def save(self):
-        for command in self.generate():
-            self.cursor.execute(*command)
-
-        self.file.commit()
+                    (?, ?, ?, ?, ?)''', values)
