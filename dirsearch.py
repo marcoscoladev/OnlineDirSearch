@@ -18,6 +18,10 @@
 #
 #  Author: Mauro Soria
 
+import lib.clients
+import lib.http_session
+import lib.transport
+import lib.session
 import sys
 import warnings
 

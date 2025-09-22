@@ -6,3 +6,5 @@ __pycache__/
 .idea/
 .ropeproject/
 venv/
+config.bat
+node_modules
